@@ -1,74 +1,97 @@
-import { useEffect, useState } from 'react';
-import Confetti from 'react-confetti';
-import { motion } from 'framer-motion';
-import useIsMobile from '../hooks/useIsMobile';
+import { useEffect, useState } from "react";
+import Confetti from "react-confetti";
+import { motion } from "framer-motion";
+import { Heart } from "lucide-react"; // Ensure lucide-react is installed
 
 export default function Celebration({ onDone }) {
-  const [dimensions, setDimensions] = useState({
+  const [windowSize, setWindowSize] = useState({
     width: window.innerWidth,
     height: window.innerHeight,
   });
-  const isMobile = useIsMobile();
 
+  // Handle window resize for Confetti
   useEffect(() => {
     const handleResize = () =>
-      setDimensions({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Auto-advance logic
   useEffect(() => {
-    const timer = setTimeout(onDone, 4000);
+    const timer = setTimeout(onDone, 5000); // Increased to 5s to enjoy the confetti
     return () => clearTimeout(timer);
   }, [onDone]);
 
   return (
-    <motion.div
-      className="flex flex-col items-center justify-center min-h-screen px-4"
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className="relative min-h-screen w-full bg-gradient-to-br from-rose-100 via-pink-200 to-rose-100 flex flex-col items-center justify-center overflow-hidden">
+      {/* Full Screen Confetti with specific Valentine colors */}
       <Confetti
-        width={dimensions.width}
-        height={dimensions.height}
-        numberOfPieces={isMobile ? 150 : 300}
-        recycle={false}
-        colors={['#FF69B4', '#FFC0CB', '#FF0000', '#FFD700', '#FF1493']}
+        width={windowSize.width}
+        height={windowSize.height}
+        recycle={true} // Keep raining!
+        numberOfPieces={500}
+        gravity={0.15}
+        colors={[
+          "#FF69B4", // Hot Pink
+          "#FF1493", // Deep Pink
+          "#FF0000", // Red
+          "#ffffff", // White
+          "#fb7185", // Tailwind Rose-400
+        ]}
       />
 
       <motion.div
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{
-          type: 'spring',
-          stiffness: 200,
-          damping: 10,
-          delay: 0.2,
-        }}
+        className="z-10 flex flex-col items-center text-center p-8 max-w-2xl"
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ type: "spring", duration: 0.8, bounce: 0.5 }}
       >
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-display text-valentine-red text-center leading-relaxed">
-          YAY! I knew you'd say yes! ❤️
-        </h1>
-      </motion.div>
+        {/* Success Title */}
+        <motion.h1
+          className="text-6xl md:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600 mb-8 drop-shadow-sm"
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
+        >
+          YAY!!!!!
+        </motion.h1>
 
-      <motion.p
-        className="mt-6 text-xl md:text-2xl text-valentine-hot font-semibold"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1 }}
-      >
-        Now let's plan our date... 💕
-      </motion.p>
+        {/* Cute GIF Placeholder - Replace with a specific GIF URL if you have one */}
+        <motion.img
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6bW13ZmZ3bnR6bW13ZmZ3bnR6bW13ZmZ3bnR6bW13ZmZ3biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T86i6yDyOYz7J6dPhf/giphy.gif" // Cute bear hug gif
+          alt="Celebration"
+          className="rounded-2xl shadow-2xl border-4 border-white w-64 h-64 object-cover mb-8"
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3 }}
+        />
 
-      <motion.div
-        className="mt-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-      >
-        <div className="w-8 h-8 border-4 border-valentine-hot border-t-transparent rounded-full animate-spin" />
+        {/* Subtext */}
+        <motion.p
+          className="text-2xl md:text-3xl text-rose-600 font-bold mb-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          I knew you would say yes! ❤️
+        </motion.p>
+
+        {/* Custom "Loading" State */}
+        <motion.div
+          className="flex items-center gap-3 text-rose-400 font-medium"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2 }}
+        >
+          <span>Preparing our date...</span>
+          <motion.div
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ repeat: Infinity, duration: 1 }}
+          >
+            <Heart className="fill-rose-400 text-rose-400" size={24} />
+          </motion.div>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

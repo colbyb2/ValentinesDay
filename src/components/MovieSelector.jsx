@@ -1,97 +1,172 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MOVIE_DATA } from '../data/movies';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Film,
+  ArrowLeft,
+  Star,
+  Check,
+  Clapperboard,
+  Ghost,
+  Heart,
+  Laugh,
+} from "lucide-react";
+import { MOVIE_DATA } from "../data/movies";
 
-const genres = Object.keys(MOVIE_DATA);
+// Helper to map genres to Lucide icons dynamically
+const getGenreIcon = (genreKey) => {
+  switch (genreKey.toLowerCase()) {
+    case "action":
+      return <Clapperboard size={32} />;
+    case "horror":
+      return <Ghost size={32} />;
+    case "romance":
+      return <Heart size={32} />;
+    case "comedy":
+      return <Laugh size={32} />;
+    default:
+      return <Film size={32} />;
+  }
+};
 
 export default function MovieSelector({ onSelect, selected }) {
   const [selectedGenre, setSelectedGenre] = useState(null);
 
+  const handleGenreSelect = (key) => {
+    setSelectedGenre(key);
+    onSelect(null); // Reset selection when changing genre
+  };
+
   return (
-    <div className="max-w-xl mx-auto">
+    <div className="w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
+      {/* Main Header - Only show if no genre selected to reduce clutter */}
+      {!selectedGenre && (
+        <div className="text-center mb-12">
+          <h3 className="text-3xl md:text-4xl font-bold text-rose-500 mb-4 font-display">
+            🎥 What are we watching?
+          </h3>
+          <p className="text-rose-400 text-xl opacity-90">
+            Pick a vibe, then pick a flick!
+          </p>
+        </div>
+      )}
+
       <AnimatePresence mode="wait">
         {!selectedGenre ? (
-          /* Genre selection grid */
+          /* ---------------- GENRE GRID ---------------- */
           <motion.div
             key="genres"
-            className="grid grid-cols-2 gap-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, x: -20 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
           >
-            {genres.map((genreKey, i) => {
+            {Object.keys(MOVIE_DATA).map((genreKey, i) => {
               const genre = MOVIE_DATA[genreKey];
               return (
                 <motion.button
                   key={genreKey}
-                  className="p-6 rounded-2xl border-2 border-valentine-pink bg-white shadow-md text-center cursor-pointer hover:bg-valentine-blush transition-colors"
+                  className="group relative flex flex-col items-center justify-center p-8 h-48 bg-white rounded-[2rem] shadow-xl border-4 border-rose-50 hover:border-rose-300 hover:shadow-rose-200/50 transition-all duration-300"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
                   whileTap={{ scale: 0.95 }}
-                  onClick={() => setSelectedGenre(genreKey)}
+                  onClick={() => handleGenreSelect(genreKey)}
                 >
-                  <div className="text-4xl mb-2">{genre.emoji}</div>
-                  <div className="text-lg font-bold text-valentine-red">
-                    {genre.label}
+                  <div className="mb-4 text-rose-400 group-hover:text-rose-600 transition-colors bg-rose-50 p-4 rounded-full group-hover:bg-rose-100">
+                    {getGenreIcon(genreKey)}
                   </div>
+                  <span className="text-xl font-bold text-gray-700 group-hover:text-rose-600">
+                    {genre.label}
+                  </span>
                 </motion.button>
               );
             })}
           </motion.div>
         ) : (
-          /* Movie suggestions */
+          /* ---------------- MOVIE LIST ---------------- */
           <motion.div
             key="movies"
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, x: 50 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="w-full flex flex-col items-center"
           >
-            <button
-              className="mb-4 text-valentine-hot font-semibold underline cursor-pointer"
-              onClick={() => {
-                setSelectedGenre(null);
-                onSelect(null);
-              }}
-            >
-              ← Back to genres
-            </button>
+            {/* Header Area with Back Button */}
+            <div className="w-full flex flex-col items-center relative mb-12">
+              <button
+                onClick={() => setSelectedGenre(null)}
+                className="flex items-center gap-2 text-rose-400 font-bold hover:text-rose-600 hover:bg-rose-50 px-6 py-3 rounded-full transition-all mb-4 self-center"
+              >
+                <ArrowLeft size={20} />
+                <span>Choose a different vibe</span>
+              </button>
 
-            <h4 className="text-lg font-bold text-valentine-red mb-4 text-center">
-              {MOVIE_DATA[selectedGenre].emoji}{' '}
-              {MOVIE_DATA[selectedGenre].label} picks:
-            </h4>
+              <h4 className="text-3xl md:text-4xl font-bold text-gray-800 flex items-center gap-3 text-center">
+                <span className="text-4xl">
+                  {MOVIE_DATA[selectedGenre].emoji}
+                </span>
+                <span>Top picks for {MOVIE_DATA[selectedGenre].label}</span>
+              </h4>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {MOVIE_DATA[selectedGenre].movies.map((movie, i) => (
-                <motion.button
-                  key={movie.title}
-                  className={`p-4 rounded-xl border-2 text-left cursor-pointer transition-colors ${
-                    selected === movie.title
-                      ? 'border-valentine-red bg-valentine-pink shadow-lg'
-                      : 'border-valentine-pink bg-white hover:bg-valentine-blush'
-                  }`}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.15 }}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => onSelect(movie.title)}
-                >
-                  <p className="font-bold text-valentine-red">{movie.title}</p>
-                  <p className="text-sm text-gray-500">({movie.year})</p>
-                  {selected === movie.title && (
-                    <motion.span
-                      className="text-sm text-valentine-red font-semibold"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
+            {/* Movie Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+              {MOVIE_DATA[selectedGenre].movies.map((movie, i) => {
+                const isSelected = selected === movie.title;
+
+                return (
+                  <motion.div
+                    key={movie.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    <button
+                      onClick={() => onSelect(movie.title)}
+                      className={`w-full relative p-6 rounded-3xl border-2 text-left transition-all duration-300 group
+                        ${
+                          isSelected
+                            ? "bg-rose-500 border-rose-600 shadow-xl shadow-rose-500/30 scale-[1.02]"
+                            : "bg-white border-rose-100 hover:border-rose-300 hover:shadow-lg"
+                        }
+                      `}
                     >
-                      ✓ Selected
-                    </motion.span>
-                  )}
-                </motion.button>
-              ))}
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <p
+                            className={`font-bold text-xl mb-2 ${isSelected ? "text-white" : "text-gray-800"}`}
+                          >
+                            {movie.title}
+                          </p>
+                          <div
+                            className={`flex items-center gap-2 text-base ${isSelected ? "text-rose-100" : "text-gray-500"}`}
+                          >
+                            <Film size={16} />
+                            <span>{movie.year}</span>
+                          </div>
+                        </div>
+
+                        {/* Selection Indicator */}
+                        <div
+                          className={`
+                          w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm
+                          ${isSelected ? "bg-white text-rose-500" : "bg-gray-50 text-gray-300 group-hover:bg-rose-100 group-hover:text-rose-400"}
+                        `}
+                        >
+                          {isSelected ? (
+                            <Check size={24} strokeWidth={3} />
+                          ) : (
+                            <Star size={20} />
+                          )}
+                        </div>
+                      </div>
+                    </button>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         )}
