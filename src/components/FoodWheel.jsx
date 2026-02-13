@@ -15,8 +15,8 @@ const FOODS = [
   { label: "Japanese", emoji: "🍣" },
   { label: "Peruvian", emoji: "🥘" },
   { label: "Pizza", emoji: "🍕" },
-  { label: "Tacos", emoji: "🌮" },
-  { label: "Dessert", emoji: "🍰" },
+  { label: "Burgers", emoji: "🍔" },
+  { label: "Chinese", emoji: "🍚" },
   { label: "Surprise", emoji: "🎲" },
 ];
 

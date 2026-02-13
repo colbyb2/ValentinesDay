@@ -1,7 +1,20 @@
+import { useEffect, useState } from "react";
+import Confetti from "react-confetti";
 import { motion } from "framer-motion";
 import { Check, Send, Sparkles, Utensils, Clapperboard } from "lucide-react";
 
 export default function Summary({ choices }) {
+  const [windowSize, setWindowSize] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+
+  useEffect(() => {
+    const handleResize = () =>
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   // Construct the SMS message
   // Note: On iOS, the '&' symbol needs to be encoded as %26, but usually encodeURIComponent handles body well.
   const message = `I said YES! 💘\n\nOur Valentine's Date Plan:\n🍽️ Eating: ${choices.food}\n🎬 Watching: ${choices.movie}\n\nCan't wait! ❤️`;
@@ -10,7 +23,17 @@ export default function Summary({ choices }) {
   const smsUrl = `sms:?&body=${encodeURIComponent(message)}`;
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-rose-100 via-pink-200 to-rose-100 flex items-center justify-center p-4">
+    <div className="min-h-screen w-full bg-gradient-to-br from-rose-100 via-pink-200 to-rose-100 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Confetti */}
+      <Confetti
+        width={windowSize.width}
+        height={windowSize.height}
+        recycle={true}
+        numberOfPieces={200}
+        gravity={0.1}
+        colors={["#FF69B4", "#FF1493", "#FF0000", "#ffffff", "#fb7185"]}
+      />
+
       <motion.div
         className="w-full max-w-lg"
         initial={{ opacity: 0, scale: 0.9 }}
@@ -39,6 +62,16 @@ export default function Summary({ choices }) {
             <p className="text-rose-400 font-medium">
               See you on Valentine's Day 💕
             </p>
+
+            {/* Cute Dancing GIF */}
+            <motion.img
+              src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDJ1ZzI2MWRsMnV3a2R0dTN1cWRwZ2lyOXNkbGFmcjdqNjVjdnBhZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif"
+              alt="Happy dance"
+              className="w-40 h-40 object-cover rounded-2xl shadow-lg border-2 border-white mx-auto mt-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            />
           </div>
 
           {/* Details Section */}
