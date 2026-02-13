@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import './App.css';
+import PasswordScreen from './components/PasswordScreen';
 import Proposal from './components/Proposal';
 import Celebration from './components/Celebration';
 import DatePlanner from './components/DatePlanner';
 import Summary from './components/Summary';
 
-const STEPS = { PROPOSAL: 0, CELEBRATION: 1, PLANNER: 2, SUMMARY: 3 };
+const STEPS = { PASSWORD: 0, PROPOSAL: 1, CELEBRATION: 2, PLANNER: 3, SUMMARY: 4 };
 
 export default function App() {
-  const [step, setStep] = useState(STEPS.PROPOSAL);
+  const [step, setStep] = useState(STEPS.PASSWORD);
   const [choices, setChoices] = useState({ food: null, movie: null });
 
+  const handleUnlock = () => setStep(STEPS.PROPOSAL);
   const handleYes = () => setStep(STEPS.CELEBRATION);
   const handleCelebrationDone = () => setStep(STEPS.PLANNER);
   const handlePlanComplete = (food, movie) => {
@@ -22,6 +24,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-valentine-blush font-body">
       <AnimatePresence mode="wait">
+        {step === STEPS.PASSWORD && (
+          <PasswordScreen key="password" onUnlock={handleUnlock} />
+        )}
         {step === STEPS.PROPOSAL && (
           <Proposal key="proposal" onYes={handleYes} />
         )}
