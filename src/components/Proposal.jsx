@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart } from "lucide-react"; // Make sure to npm install lucide-react
+import { Heart } from "lucide-react";
+import usPhoto from "../assets/Us.jpeg";
 
 export default function Proposal({ onYes }) {
   const [noCount, setNoCount] = useState(0);
@@ -96,7 +97,7 @@ export default function Proposal({ onYes }) {
           {/* REPLACE SRC WITH YOUR PHOTO */}
           <div className="w-64 h-64 bg-rose-100 overflow-hidden relative">
             <img
-              src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1000&auto=format&fit=crop"
+              src={usPhoto}
               alt="Us"
               className="w-full h-full object-cover"
             />
