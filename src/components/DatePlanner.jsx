@@ -40,15 +40,18 @@ export default function DatePlanner({ onComplete }) {
       {/* SECTION 1: FOOD WHEEL (FULL SCREEN HERO)             */}
       {/* ---------------------------------------------------- */}
       <motion.section
-        className="min-h-screen w-full flex flex-col items-center justify-center p-4 relative"
+        // FIX: Added 'gap-12' (48px) to push the Wheel away from the Text
+        className="min-h-screen w-full flex flex-col items-center justify-center p-4 relative gap-12"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <div className="text-center mb-12">
-          <h2 className="text-5xl md:text-6xl font-bold text-rose-500 font-display drop-shadow-sm mb-4">
+        {/* Header Text Block */}
+        {/* FIX: Added 'flex flex-col gap-6' (24px) for internal spacing */}
+        <div className="flex flex-col items-center text-center gap-6">
+          <h2 className="text-5xl md:text-6xl font-bold text-rose-500 font-display drop-shadow-sm leading-tight">
             Step 1
           </h2>
-          <p className="text-rose-400 text-2xl font-medium">
+          <p className="text-rose-400 text-2xl font-medium leading-relaxed max-w-2xl">
             Let fate decide our dinner! 🎲
           </p>
         </div>
@@ -85,14 +88,17 @@ export default function DatePlanner({ onComplete }) {
           >
             {/* Added max-w-7xl to give the movie grid room to be wide */}
             <div className="w-full max-w-7xl">
-              {/* Glass Card - Added flex flex-col items-center to FORCE centering */}
-              <div className="bg-white/40 backdrop-blur-xl rounded-[3rem] border border-white/50 shadow-2xl p-8 md:p-20 flex flex-col items-center">
-                {/* Header text with much more vertical spacing */}
-                <div className="text-center mb-16 space-y-4">
-                  <h2 className="text-5xl md:text-6xl font-bold text-rose-500 font-display drop-shadow-sm">
+              {/* Glass Card */}
+              {/* FIX: Added 'gap-12' here. This puts uniform space between the Header area and the Movie Selector */}
+              <div className="bg-white/40 backdrop-blur-xl rounded-[3rem] border border-white/50 shadow-2xl p-8 md:p-20 flex flex-col items-center gap-12">
+                {/* Header Text Area */}
+                {/* FIX: Added 'flex flex-col gap-6'. This forces the H2 and P to be 24px apart. */}
+                <div className="w-full flex flex-col items-center text-center gap-6">
+                  <h2 className="text-5xl md:text-6xl font-bold text-rose-500 font-display drop-shadow-sm leading-tight">
                     Step 2
                   </h2>
-                  <p className="text-rose-400 text-xl md:text-2xl font-medium">
+
+                  <p className="text-rose-400 text-xl md:text-2xl font-medium leading-relaxed max-w-2xl">
                     We are eating{" "}
                     <span className="text-rose-600 font-bold underline decoration-rose-300 decoration-wavy underline-offset-4">
                       {food}
@@ -101,13 +107,13 @@ export default function DatePlanner({ onComplete }) {
                   </p>
                 </div>
 
-                {/* Movie Selector Container - ensured full width so mx-auto inside works */}
+                {/* Movie Selector Container */}
                 <div className="w-full">
                   <MovieSelector onSelect={setMovie} selected={movie} />
                 </div>
               </div>
 
-              {/* FINISH BUTTON AREA */}
+              {/* FINISH BUTTON */}
               {movie && (
                 <motion.div
                   ref={finishButtonRef}
@@ -117,7 +123,7 @@ export default function DatePlanner({ onComplete }) {
                 >
                   <button
                     onClick={() => onComplete(food, movie)}
-                    className="group relative px-16 py-6 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-full text-2xl font-black shadow-2xl shadow-rose-500/40 hover:shadow-rose-500/60 transition-all transform hover:-translate-y-1 active:translate-y-1"
+                    className="group relative px-20 py-8 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-full text-2xl font-black shadow-2xl shadow-rose-500/40 hover:shadow-rose-500/60 transition-all transform hover:-translate-y-1 active:translate-y-1 cursor-pointer"
                   >
                     <span className="flex items-center gap-3 relative z-10">
                       Lock it in! 💘

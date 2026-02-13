@@ -69,23 +69,33 @@ export default function FoodWheel({ onSelect }) {
 
   return (
     <div className="flex flex-col items-center justify-center py-12 w-full max-w-4xl mx-auto">
-      {/* Title / Header Area - If you have a header above, this margin helps */}
-      <div className="mb-8 text-center space-y-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-rose-500 font-display">
+      {/* TITLE AREA 
+         Updated with specific gaps and margins for clean hierarchy
+      */}
+      <div className="mb-12 flex flex-col items-center text-center gap-y-10">
+        <h2 className="text-3xl md:text-5xl font-bold text-rose-500 font-display drop-shadow-sm">
           Plan Our Date
         </h2>
-        <p className="text-rose-400 text-lg">Let fate decide! ✨</p>
-        <p className="text-gray-500 font-medium">
-          🍽️ First, what are we eating?
+
+        <p className="text-rose-400 text-lg md:text-xl font-medium tracking-wide">
+          Let fate decide! ✨
         </p>
+
+        {/* Helper Badge */}
+        <div className="mt-4 px-6 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-rose-200 shadow-sm">
+          <p className="text-gray-600 font-bold text-sm md:text-base flex items-center gap-2">
+            <Utensils size={18} className="text-rose-500" />
+            First, what are we eating?
+          </p>
+        </div>
       </div>
 
       {/* Wheel Assembly */}
-      <div className="relative mt-8 mb-12">
+      <div className="relative mt-4 mb-16 scale-90 md:scale-100">
         {/* Pointer (Moved Up for Spacing) */}
-        <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-20 filter drop-shadow-lg">
+        <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-20 filter drop-shadow-xl animate-bounce">
           <ArrowDown
-            size={64}
+            size={72}
             className="text-rose-600 fill-rose-600"
             strokeWidth={3}
           />
@@ -95,12 +105,12 @@ export default function FoodWheel({ onSelect }) {
         <div className="w-72 h-72 md:w-96 md:h-96 relative">
           <motion.div
             ref={scope}
-            className="w-full h-full rounded-full border-4 border-white shadow-2xl overflow-hidden relative"
+            className="w-full h-full rounded-full border-[6px] border-white shadow-2xl overflow-hidden relative bg-white"
             initial={{ rotate: 0 }}
           >
             <svg
               viewBox="0 0 100 100"
-              className="w-full h-full transform scale-105"
+              className="w-full h-full transform scale-[1.02]"
             >
               {FOODS.map((food, i) => {
                 const sliceAngle = 360 / FOODS.length;
@@ -112,10 +122,10 @@ export default function FoodWheel({ onSelect }) {
                       d={createSlicePath(i, FOODS.length)}
                       fill={COLORS[i % COLORS.length]}
                       stroke="white"
-                      strokeWidth="0.8" // Thicker divider lines
+                      strokeWidth="0.8"
                     />
 
-                    {/* Text Label - Pushed outwards (y -34 instead of -32) */}
+                    {/* Text Label */}
                     <g
                       transform={`rotate(${rotationAngle}, 50, 50) translate(0, -34)`}
                     >
@@ -124,8 +134,7 @@ export default function FoodWheel({ onSelect }) {
                         y="50"
                         textAnchor="middle"
                         fill="white"
-                        fontSize="7" // Slightly larger Emoji
-                        fontWeight="bold"
+                        fontSize="7"
                         style={{
                           filter: "drop-shadow(0px 1px 1px rgba(0,0,0,0.3))",
                         }}
@@ -138,10 +147,11 @@ export default function FoodWheel({ onSelect }) {
                         textAnchor="middle"
                         fill="white"
                         fontSize="3.5"
-                        fontWeight="bold"
+                        fontWeight="900"
                         letterSpacing="0.5"
                         style={{
-                          filter: "drop-shadow(0px 1px 1px rgba(0,0,0,0.3))",
+                          filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.5))",
+                          fontFamily: "sans-serif",
                         }}
                       >
                         {food.label.toUpperCase()}
@@ -154,15 +164,15 @@ export default function FoodWheel({ onSelect }) {
           </motion.div>
 
           {/* Center Hub */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-white rounded-full shadow-lg border-4 border-rose-100 flex items-center justify-center z-10">
-            <div className="w-14 h-14 bg-rose-500 rounded-full flex items-center justify-center shadow-inner">
-              <Utensils size={24} className="text-white" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-white rounded-full shadow-lg border-[6px] border-rose-100 flex items-center justify-center z-10">
+            <div className="w-16 h-16 bg-rose-500 rounded-full flex items-center justify-center shadow-inner">
+              <Utensils size={28} className="text-white" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Action Area - HUGE padding and min-width */}
+      {/* Action Area */}
       <div className="min-h-[120px] flex flex-col items-center justify-center">
         {!winner ? (
           <motion.button
@@ -170,28 +180,30 @@ export default function FoodWheel({ onSelect }) {
             whileTap={{ scale: 0.95 }}
             onClick={spin}
             disabled={spinning}
-            // Key Fix: min-w-[260px], px-12, py-5
             className={`
-              min-w-[260px] px-12 py-5 rounded-full text-2xl font-black text-white shadow-xl tracking-wider uppercase whitespace-nowrap
-              ${spinning ? "bg-gray-300 cursor-not-allowed" : "bg-rose-500 hover:bg-rose-600 hover:shadow-rose-500/40"}
-              transition-all duration-200 border-b-4 border-black/10 active:border-b-0 active:translate-y-1
+              min-w-[280px] px-14 py-6 rounded-full text-2xl font-black text-white shadow-2xl tracking-wider uppercase whitespace-nowrap
+              ${spinning ? "bg-gray-300 cursor-not-allowed" : "bg-gradient-to-r from-rose-500 to-pink-600 hover:shadow-rose-500/40"}
+              transition-all duration-200 border-b-[6px] border-black/10 active:border-b-0 active:translate-y-1
             `}
           >
-            {spinning ? "Spinning..." : "Spin the Wheel"}
+            {spinning ? "Spinning..." : "Spin the Wheel!"}
           </motion.button>
         ) : (
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center p-6 bg-white/80 backdrop-blur-sm rounded-2xl border border-rose-200 shadow-xl"
+            className="text-center p-8 bg-white/90 backdrop-blur-md rounded-3xl border-2 border-rose-100 shadow-2xl transform hover:scale-105 transition-transform"
           >
-            <div className="flex items-center gap-3 text-3xl font-bold text-rose-600 mb-2">
-              <span className="text-4xl">{winner.emoji}</span>
+            <p className="text-rose-400 font-bold uppercase tracking-widest text-sm mb-2">
+              We are eating...
+            </p>
+            <div className="flex items-center gap-4 text-4xl font-black text-gray-800 mb-4">
+              <span className="text-5xl">{winner.emoji}</span>
               <span>{winner.label}!</span>
             </div>
             <button
               onClick={spin}
-              className="text-gray-400 text-sm hover:text-rose-500 underline underline-offset-4 mt-2"
+              className="text-gray-400 text-sm font-semibold hover:text-rose-500 hover:underline underline-offset-4 transition-colors"
             >
               Spin Again
             </button>

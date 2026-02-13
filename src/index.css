@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-valentine-hot: #FF69B4;
-  --color-valentine-pink: #FFC0CB;
-  --color-valentine-red: #FF0000;
-  --color-valentine-blush: #FFF0F5;
-  --font-display: 'Pacifico', cursive;
-  --font-body: 'Nunito', sans-serif;
+  --color-valentine-hot: #ff69b4;
+  --color-valentine-pink: #ffc0cb;
+  --color-valentine-red: #ff0000;
+  --color-valentine-blush: #fff0f5;
+  --font-display: "Pacifico", cursive;
+  --font-body: "Nunito", sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: "Nunito", sans-serif;
   min-height: 100vh;
-  background-color: #FFF0F5;
+  background-color: #fff0f5;
   color: #333;
 }
 
@@ -27,8 +27,13 @@ body {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .animate-float {

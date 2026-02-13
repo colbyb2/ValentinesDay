@@ -37,11 +37,11 @@ export default function MovieSelector({ onSelect, selected }) {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <div className="w-full mx-auto px-4 py-8 md:py-12">
       {/* Main Header - Only show if no genre selected to reduce clutter */}
       {!selectedGenre && (
         <div className="text-center mb-12">
-          <h3 className="text-3xl md:text-4xl font-bold text-rose-500 mb-4 font-display">
+          <h3 className="text-3xl md:text-4xl font-bold text-rose-500 font-display mt-8 mb-12">
             🎥 What are we watching?
           </h3>
           <p className="text-rose-400 text-xl opacity-90">
@@ -113,7 +113,7 @@ export default function MovieSelector({ onSelect, selected }) {
             </div>
 
             {/* Movie Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
               {MOVIE_DATA[selectedGenre].movies.map((movie, i) => {
                 const isSelected = selected === movie.title;
 
@@ -126,40 +126,53 @@ export default function MovieSelector({ onSelect, selected }) {
                   >
                     <button
                       onClick={() => onSelect(movie.title)}
-                      className={`w-full relative p-6 rounded-3xl border-2 text-left transition-all duration-300 group
-                        ${
-                          isSelected
-                            ? "bg-rose-500 border-rose-600 shadow-xl shadow-rose-500/30 scale-[1.02]"
-                            : "bg-white border-rose-100 hover:border-rose-300 hover:shadow-lg"
-                        }
-                      `}
+                      className={`w-full relative p-6 rounded-2xl border-2 text-left transition-all duration-300 group
+                      ${
+                        isSelected
+                          ? "bg-rose-500 border-rose-600 shadow-xl shadow-rose-500/40 scale-[1.02] z-10"
+                          : "bg-white border-rose-100 hover:border-rose-300 hover:shadow-lg hover:-translate-y-1"
+                      }
+                    `}
                     >
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <p
-                            className={`font-bold text-xl mb-2 ${isSelected ? "text-white" : "text-gray-800"}`}
+                      <div className="flex justify-between items-center gap-4">
+                        {/* Text Section */}
+                        <div className="flex-1 min-w-0">
+                          {" "}
+                          {/* min-w-0 prevents text truncation issues */}
+                          <h5
+                            className={`font-bold text-lg md:text-xl mb-1 truncate ${
+                              isSelected ? "text-white" : "text-gray-800"
+                            }`}
                           >
                             {movie.title}
-                          </p>
+                          </h5>
                           <div
-                            className={`flex items-center gap-2 text-base ${isSelected ? "text-rose-100" : "text-gray-500"}`}
+                            className={`flex items-center gap-2 text-sm font-medium ${
+                              isSelected
+                                ? "text-rose-100"
+                                : "text-gray-400 group-hover:text-rose-400"
+                            }`}
                           >
                             <Film size={16} />
                             <span>{movie.year}</span>
                           </div>
                         </div>
 
-                        {/* Selection Indicator */}
+                        {/* Selection Indicator (Icon) */}
                         <div
                           className={`
-                          w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm
-                          ${isSelected ? "bg-white text-rose-500" : "bg-gray-50 text-gray-300 group-hover:bg-rose-100 group-hover:text-rose-400"}
-                        `}
+        shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow-sm
+        ${
+          isSelected
+            ? "bg-white text-rose-500"
+            : "bg-rose-50 text-gray-300 group-hover:bg-rose-100 group-hover:text-rose-500"
+        }
+      `}
                         >
                           {isSelected ? (
-                            <Check size={24} strokeWidth={3} />
+                            <Check size={22} strokeWidth={3} />
                           ) : (
-                            <Star size={20} />
+                            <Star size={18} />
                           )}
                         </div>
                       </div>
