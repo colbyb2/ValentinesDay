@@ -1,0 +1,8 @@
+/* Spinning wheel custom styles */
+.wheel-pointer {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 30px solid #FF0000;
+}
